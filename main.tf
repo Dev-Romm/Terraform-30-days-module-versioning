@@ -1,10 +1,7 @@
 resource "aws_launch_template" "example" {
-  name_prefix   = "${var.cluster_name}-"
+  name         = "${var.cluster_name}-lt"
   image_id      = var.ami_id
   instance_type = var.instance_type
-  monitoring {
-    enabled = var.enable_detailed_monitoring
-  }
 
   vpc_security_group_ids = [aws_security_group.alb.id]
 

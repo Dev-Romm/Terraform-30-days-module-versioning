@@ -15,7 +15,6 @@ This module deploys a highly available, auto-scaling webserver cluster with an A
 | `web_message` | `string` | Message displayed on the web server homepage | `"Hello, World"` | No |
 | `allowed_cidr_blocks` | `list(string)` | CIDR blocks allowed to access the load balancer | `["0.0.0.0/0"]` | No |
 | `availability_zones` | `list(string)` | List of availability zones for distributing instances | `["us-east-1a", "us-east-1b", "us-east-1c", "us-east-1d", "us-east-1f"]` | No |
-| `enable_detailed_monitoring` | `bool` | Enable detailed CloudWatch monitoring (doubles monitoring costs) | `false` | No |
 
 ## Outputs
 
@@ -67,7 +66,6 @@ module "webserver_cluster" {
   
   # Availability and monitoring
   availability_zones         = ["us-east-1a", "us-east-1b", "us-east-1c"]
-  enable_detailed_monitoring = true
 }
 
 output "website_url" {
@@ -298,7 +296,6 @@ The cluster automatically:
 4. **No auto-scaling policies** - This module creates the ASG but does NOT configure scaling policies. Use `aws_autoscaling_policy` to scale based on metrics.
 5. **Example web server** - The included user data runs a simple `busybox` HTTP server for demonstration. Replace with your own application.
 6. **Default VPC only** - This module uses the default VPC and subnets. For custom VPC support, add `vpc_id` and `subnet_id` variables.
-7. **Monitoring costs** - Enabling `enable_detailed_monitoring = true` increases CloudWatch costs by ~2x for EC2 instances.
 
 ## Examples
 
@@ -330,7 +327,6 @@ module "webserver_prod" {
   server_port               = 80
   web_message               = "Production Server"
   allowed_cidr_blocks       = ["203.0.113.0/24", "198.51.100.0/24"]
-  enable_detailed_monitoring = true
 }
 ```
 
