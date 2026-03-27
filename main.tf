@@ -22,10 +22,10 @@ resource "aws_launch_template" "example" {
 
   vpc_security_group_ids = [aws_security_group.alb.id]
 
-  user_data = templatefile("${path.module}/user-data.sh", {
+  user_data = base64encode(templatefile("${path.module}/user-data.sh", {
     server_port = var.server_port
     web_message = var.web_message
-  })
+  }))
 
 
   lifecycle {
