@@ -1,5 +1,5 @@
 output "alb_dns_name" {
-  value       = aws_lb.example.dns_name
+  value       = local.alb_count > 0 ? aws_lb.example[0].dns_name : null
   description = "The domain name of the load balancer"
 }
 
@@ -28,11 +28,20 @@ output "launch_template_latest_version" {
 }
 
 output "alb_arn" {
-  value       = aws_lb.example.arn
+  value       = local.alb_count > 0 ? aws_lb.example[0].arn : null
   description = "The ARN of the load balancer"
 }
 
 output "target_group_arn" {
-  value       = aws_lb_target_group.example.arn
+  value       = local.alb_count > 0 ? aws_lb_target_group.example[0].arn : null
   description = "The ARN of the target group"
+}
+
+# Use a for expression to create a useful map of availability zones
+output "availability_zones_map" {
+  value = {
+    for idx, az in var.availability_zones : 
+    "zone_${idx}" => az
+  }
+  description = "A map of availability zones indexed by zone_0, zone_1, etc."
 }
