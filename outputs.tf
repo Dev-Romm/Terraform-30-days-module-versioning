@@ -45,3 +45,13 @@ output "availability_zones_map" {
   }
   description = "A map of availability zones indexed by zone_0, zone_1, etc."
 }
+
+output "alarm_arn" {
+  value       = var.enable_detailed_monitoring ? aws_cloudwatch_metric_alarm.high_cpu[0].arn : null
+  description = "The ARN of the CloudWatch alarm for high CPU"
+}
+
+output "route53_record_name" {
+  value       = var.create_dns_record ? aws_route53_record.alb[0].name : null
+  description = "The name of the Route53 DNS record"
+}
